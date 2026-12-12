@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KotakAduan — Ruang Aman Menyampaikan Pengaduan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand" onclick="showPage('beranda')">
+        <div class="brand-icon">♡</div>
+        <span>KotakAduan</span>
+      </div>
+      <nav class="nav-links" id="nav-links"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 1. BERANDA ==================== -->
+    <section id="page-beranda" class="page active">
+      <div class="hero">
+        <div>
+          <div class="hero-eyebrow">SELAMAT DATANG DIKOTAK ADUAN DIGITAL SOS CHILDREN VILLAGE</div>
+          <h1>Suaramu penting.<br/>Berani bercerita.</h1>
+          <p class="hero-desc">
+            Sampaikan pengaduan terkait bullying, kekerasan, pelecehan, kehilangan barang, atau hal lain yang membuatmu tidak nyaman. Kamu dapat memilih untuk melapor secara anonim.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-white" onclick="showPage('buat')">Buat Pengaduan</button>
+            <button class="btn btn-outline-white" onclick="showPage('lacak')">Lacak Pengaduan</button>
+          </div>
+        </div>
+        <div class="hero-side-card">
+          <div class="label">PRIVASI PELAPOR</div>
+          <h2>Anonim</h2>
+          <p>Kamu tidak wajib mengisi nama untuk mengirim pengaduan. Simpan kode unik yang muncul setelah laporan dikirim.</p>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Bagaimana cara melapor?</h2>
+      <p class="page-subtitle">Ikuti tiga langkah sederhana berikut.</p>
+
+      <div class="steps-grid">
+        <div class="card">
+          <div class="step-badge">01</div>
+          <div class="step-title">Isi formulir</div>
+          <p class="step-desc">Pilih kategori, tingkat aduan, dan ceritakan kejadian yang ingin disampaikan.</p>
+        </div>
+        <div class="card">
+          <div class="step-badge">02</div>
+          <div class="step-title">Simpan kode unik</div>
+          <p class="step-desc">Setelah mengirim, kamu akan menerima kode untuk mengecek perkembangan aduan.</p>
+        </div>
+        <div class="card">
+          <div class="step-badge">03</div>
+          <div class="step-title">Pantau status</div>
+          <p class="step-desc">Masukkan kode unik pada halaman lacak pengaduan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. BUAT PENGADUAN ==================== -->
+    <section id="page-buat" class="page">
+      <div class="form-card">
+        <h1 class="page-title">Buat Pengaduan</h1>
+        <p class="page-subtitle">Kamu dapat menyampaikan pengaduan tanpa membuat akun.</p>
+
+        <div id="submit-success" class="alert-success hidden"></div>
+
+        <div class="card">
+        
+
+          <form id="form-aduan">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="field-label" for="f-kategori">Kategori pengaduan *</label>
+                <select id="f-kategori" required>
+                  <option value="">Pilih kategori</option>
+                  <option value="Bullying">Bullying</option>
+                  <option value="Kekerasan Fisik">Kekerasan Fisik</option>
+                  <option value="Pelecehan">Pelecehan</option>
+                  <option value="Kehilangan Barang">Kehilangan Barang</option>
+                  <option value="Pengaduan Umum">Pengaduan Umum</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="f-tingkat">Tingkat / Status aduan *</label>
+                <select id="f-tingkat" required>
+                  <option value="">Pilih tingkat aduan</option>
+                  <option value="Ringan">Ringan</option>
+                  <option value="Sedang">Sedang</option>
+                  <option value="Berat">Berat</option>
+                  <option value="Darurat">Darurat</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="checkbox-box">
+              <input type="checkbox" id="f-anonim" checked onchange="toggleAnonim()" />
+              <div>
+                <label for="f-anonim" class="checkbox-label">Kirim secara anonim (tanpa nama)</label>
+                <div class="helper" style="margin-top:2px;">Jika anonim, nama dan kontak pelapor tidak disimpan.</div>
+              </div>
+            </div>
+
+            <div id="pelapor-fields" class="form-row hidden">
+              <div class="form-group">
+                <label class="field-label" for="f-nama">Nama pelapor</label>
+                <input type="text" id="f-nama" placeholder="Nama lengkap / panggilan" />
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="f-kontak">Kontak pelapor</label>
+                <input type="text" id="f-kontak" placeholder="Nomor HP atau email" />
+              </div>
+            </div>
+
+            <!-- DATA WALI / ORANG TUA -->
+            <div class="section-divider">
+              <div class="section-subhead">Informasi Wali / Orang Tua (opsional)</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="field-label" for="f-alamat-wali">Alamat wali / orang tua</label>
+                  <input type="text" id="f-alamat-wali" placeholder="Contoh: Jl. Nasional No. 12, Meulaboh" />
+                </div>
+                <div class="form-group">
+                  <label class="field-label" for="f-wa-wali">Nomor WA wali / orang tua</label>
+                  <input type="tel" id="f-wa-wali" placeholder="Contoh: 081234567890" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="field-label" for="f-tanggal">Tanggal kejadian (opsional)</label>
+                <input type="date" id="f-tanggal" />
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="f-lokasi">Lokasi kejadian (opsional)</label>
+                <input type="text" id="f-lokasi" placeholder="Contoh: Asrama / Sekolah" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" for="f-isi">Ceritakan pengaduan *</label>
+              <textarea id="f-isi" maxlength="5000" required placeholder="Tuliskan kronologi atau detail kejadian..."></textarea>
+              <div class="helper">Maksimal 5.000 karakter.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" for="f-foto">Foto bukti (opsional)</label>
+              <input type="file" id="f-foto" accept=".jpg,.jpeg,.png,.webp" />
+              <div class="helper">Format JPG/PNG/WEBP, maksimal 3 MB.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Kirim Pengaduan</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. LACAK PENGADUAN ==================== -->
+    <section id="page-lacak" class="page">
+      <div class="form-card">
+        <h1 class="page-title">Lacak Pengaduan</h1>
+        <p class="page-subtitle">Masukkan kode unik yang kamu terima setelah mengirim pengaduan.</p>
+
+        <div class="card">
+          <div class="form-group">
+            <label class="field-label" for="lacak-kode">Kode unik pengaduan</label>
+            <input type="text" id="lacak-kode" placeholder="Contoh: ADU-963D7AF134" />
+          </div>
+          <button class="btn btn-primary" onclick="cekStatus()">Periksa Status</button>
+
+          <div id="lacak-hasil" class="lacak-result hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. LOGIN PETUGAS ==================== -->
+    <section id="page-login" class="page">
+      <div class="form-card login-card">
+        <h1 class="page-title">Login Petugas</h1>
+        <p class="page-subtitle">Masuk sebagai Tim Safeguarding atau Pimpinan.</p>
+
+        <div class="card">
+          <div class="form-group">
+            <label class="field-label" for="login-role">Pilih Peran (Prototipe)</label>
+            <select id="login-role">
+              <option value="safeguarding">Tim Safeguarding</option>
+              <option value="pimpinan">Pimpinan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="login-pass">Kata Sandi</label>
+            <input type="password" id="login-pass" value="admin123" />
+            
+          </div>
+          <button class="btn btn-primary btn-full" onclick="prosesLogin()">Masuk</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. DASHBOARD TIM SAFEGUARDING ==================== -->
+    <section id="page-dashboard" class="page">
+      <h1 class="page-title">Dashboard Tim Safeguarding</h1>
+      <p class="page-subtitle">Selamat datang, Tim Safeguarding.</p>
+
+      <div class="stats-grid" id="sg-stats"></div>
+
+      <div class="toolbar">
+        <button class="btn btn-primary" onclick="filterSemua()">Kelola Semua Laporan</button>
+        <div class="notif-pill" id="sg-notif">Notifikasi belum dibaca: 0</div>
+        <select id="filter-kategori" class="filter-select" onchange="renderDashboard()">
+          <option value="">Semua Kategori</option>
+          <option value="Bullying">Bullying</option>
+          <option value="Kekerasan Fisik">Kekerasan Fisik</option>
+          <option value="Pelecehan">Pelecehan</option>
+          <option value="Kehilangan Barang">Kehilangan Barang</option>
+          <option value="Pengaduan Umum">Pengaduan Umum</option>
+        </select>
+        <select id="filter-tingkat" class="filter-select" onchange="renderDashboard()">
+          <option value="">Semua Tingkat</option>
+          <option value="Ringan">Ringan</option>
+          <option value="Sedang">Sedang</option>
+          <option value="Berat">Berat</option>
+          <option value="Darurat">Darurat</option>
+        </select>
+      </div>
+
+      <h2 class="table-heading">Laporan Terbaru</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Kategori</th>
+              <th>Tingkat Aduan</th>
+              <th>Tanggal</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="sg-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 6. DETAIL PENGADUAN ==================== -->
+    <section id="page-detail" class="page">
+      <div class="detail-header">
+        <div>
+          <h1 class="page-title" style="margin-bottom:2px;">Detail Pengaduan</h1>
+          <p class="page-subtitle" id="detail-kode" style="margin-bottom:0;"></p>
+        </div>
+        <button class="btn btn-outline" onclick="kembaliKeDashboard()">← Kembali ke Dashboard</button>
+      </div>
+
+      <div class="detail-grid">
+        <div class="card" id="detail-info"></div>
+
+        <div class="card">
+          <h3 class="card-title">Perbarui penanganan</h3>
+          <div class="form-group">
+            <label class="field-label" for="upd-status">Status</label>
+            <select id="upd-status">
+              <option value="Baru">Baru</option>
+              <option value="Diproses">Diproses</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Tidak dapat ditindaklanjuti">Tidak dapat ditindaklanjuti</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="upd-tingkat">Tingkat Aduan</label>
+            <select id="upd-tingkat">
+              <option value="Ringan">Ringan</option>
+              <option value="Sedang">Sedang</option>
+              <option value="Berat">Berat</option>
+              <option value="Darurat">Darurat</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="upd-pesan">Pesan pembaruan untuk pelapor</label>
+            <textarea id="upd-pesan" placeholder="Contoh: Laporan sudah diterima dan sedang ditinjau."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="upd-catatan">Catatan internal (tidak terlihat pelapor)</label>
+            <textarea id="upd-catatan" placeholder="Catatan internal tim..."></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="simpanPembaruan()">Simpan Pembaruan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. DASHBOARD PIMPINAN ==================== -->
+    <section id="page-pimpinan" class="page">
+      <h1 class="page-title">Dashboard Pimpinan</h1>
+      <p class="page-subtitle">Ringkasan statistik dan pemantauan laporan pengaduan.</p>
+
+      <div class="stats-grid" id="pm-stats"></div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <h3 class="card-title">Laporan berdasarkan kategori</h3>
+          <div id="chart-kategori"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Status penanganan</h3>
+          <div id="chart-status"></div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <h3 class="card-title">Berdasarkan tingkat aduan</h3>
+          <div id="chart-tingkat"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Tren laporan bulanan</h3>
+          <div id="chart-bulanan"></div>
+        </div>
+      </div>
+
+      <div class="toolbar no-print">
+        <button class="btn btn-primary" onclick="toggleRekap()">Lihat Rekap Laporan</button>
+        <button class="btn btn-outline" onclick="unduhCSV()">Unduh Excel/CSV</button>
+        <button class="btn btn-outline" onclick="window.print()">Cetak / Simpan PDF</button>
+      </div>
+
+      <div id="rekap-box" class="table-wrap hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Kategori</th>
+              <th>Tingkat</th>
+              <th>Alamat Wali</th>
+              <th>WA Wali</th>
+              <th>Status</th>
+              <th>Waktu</th>
+            </tr>
+          </thead>
+          <tbody id="rekap-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
